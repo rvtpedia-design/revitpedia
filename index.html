@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Revitpedia — Our Revit Families Store</title>
+
+  <style>
+    :root{
+      --sidebar-width:220px;
+      --panel-bg:#ffffff;
+      --overlay: rgba(0,0,0,0.45);
+      --btn1: #4a7fa8;
+      --btn2: #2e5e83;
+      --text-color: #ffffff;
+      --logo-max-width:150px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial; color:var(--text-color);}
+
+    /* Page layout */
+    .page {
+      display:flex;
+      min-height:100vh;
+      width:100%;
+      background: #000;
+      overflow:hidden;
+    }
+
+    /* LEFT: white vertical band */
+    .sidebar {
+      width: var(--sidebar-width);
+      min-width: 140px;
+      background: var(--panel-bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      flex-shrink:0;
+      z-index:10;
+      box-shadow: 2px 0 18px rgba(0,0,0,0.06);
+    }
+    .sidebar img {
+      width: var(--logo-max-width);
+      height:auto;
+      display:block;
+    }
+
+    /* RIGHT: hero section that contains GIF background */
+    .hero {
+      position:relative;
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px;
+      min-height:100vh;
+      background: transparent;
+    }
+
+    /* background GIF via pseudo-element */
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: url("your-animation.gif") center center/cover no-repeat;
+      z-index:0;
+      will-change: transform;
+    }
+
+    /* overlay to keep text readable */
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: var(--overlay);
+      z-index:1;
+    }
+
+    /* content stack */
+    .content {
+      position:relative;
+      z-index:2;
+      width:100%;
+      max-width:820px;
+      text-align:center;
+      padding: 20px;
+    }
+
+    h1{
+      font-size:2rem;
+      margin-bottom:10px;
+      font-weight:700;
+      text-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    }
+
+    p{
+      font-size:1.05rem;
+      margin-bottom:22px;
+      font-weight:300;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+
+    /* Store button uses your logo gradient, sharp edges */
+    .btn {
+      display:inline-block;
+      padding:12px 36px;
+      background: linear-gradient(135deg, var(--btn1), var(--btn2));
+      color: #fff;
+      text-decoration:none;
+      font-weight:600;
+      border-radius:0; /* sharp edges as requested */
+      border:0;
+      transition: transform .18s ease, opacity .18s ease;
+      box-shadow: 0 8px 24px rgba(45,75,100,0.15);
+      margin-bottom: 28px;
+    }
+    .btn:hover{ transform: translateY(-3px); opacity:0.95; }
+
+    /* Instagram icon block */
+    .social {
+      margin-top:18px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+    .social a{
+      display:inline-flex;
+      width:64px;
+      height:64px;
+      align-items:center;
+      justify-content:center;
+      border-radius:8px;
+      text-decoration:none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .social svg { width:40px; height:40px; fill:#fff; display:block; }
+    .social a:hover{ transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,162,255,0.18); }
+
+    /* Footer */
+    footer{
+      position: absolute;
+      bottom: 12px;
+      left: calc(var(--sidebar-width) + 0px);
+      right: 0;
+      z-index:2;
+      text-align:center;
+      color: rgba(255,255,255,0.85);
+      font-size:0.92rem;
+      padding-bottom:6px;
+      pointer-events:none;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+
+    /* RESPONSIVE: mobile and narrow screens */
+    @media (max-width: 880px){
+      :root{ --sidebar-width:100%; --logo-max-width:120px; }
+      .page{ flex-direction:column; }
+      .sidebar{
+        width:100%;
+        height:110px;
+        padding:12px;
+        box-shadow:none;
+        justify-content:center;
+      }
+      .hero{ padding:30px 18px 80px; min-height:calc(100vh - 110px); }
+      /* footer anchored above bottom nav area */
+      footer{ left:0; right:0; bottom:8px; font-size:0.85rem; }
+    }
+
+    @media (max-width:420px){
+      h1{ font-size:1.25rem; }
+      p{ font-size:0.95rem; }
+      .social a{ width:56px; height:56px; }
+      .social svg{ width:34px; height:34px; }
+      .btn{ padding:10px 28px; font-size:0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- white vertical band with logo (desktop) / top bar (mobile) -->
+    <aside class="sidebar" aria-hidden="true">
+      <!-- ensure this filename exists: Colored Revit Pedia Logo.jpg -->
+      <img src="Colored Revit Pedia Logo.jpg" alt="Revitpedia Logo" />
+    </aside>
+
+    <!-- main hero area (GIF background is handled in CSS) -->
+    <main class="hero" role="main">
+      <div class="content" aria-label="Main content">
+        <h1>Revitpedia — Our Revit Families Store</h1>
+        <p>We craft professional Enscape Ready Revit families</p>
+
+        <!-- update with your gumroad link -->
+        <a class="btn" href="https://revitpedia.gumroad.com" target="_blank" rel="noopener">Visit Store</a>
+
+        <!-- instagram inline svg icon (no external libs) -->
+        <div class="social" aria-hidden="false">
+          <a href="https://www.instagram.com/revit_pedia?igsh=dnQ3eWt2Z3d5bnNw&utm_source=qr" target="_blank" rel="noopener" aria-label="Revitpedia on Instagram" title="Revitpedia on Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm5.2-.9a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <footer>© <span id="year"></span> Revitpedia. All rights reserved.</footer>
+    </main>
+  </div>
+
+  <script>
+    // keep year current
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
